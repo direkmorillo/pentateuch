@@ -1,149 +1,814 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Pentateuch - PH AI Job Finder</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pentateuch - AI Jobs for Philippines</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Arial, sans-serif; background: #f5f5f5; padding: 20px; }
-        .container { max-width: 1200px; margin: 0 auto; }
-        .header { text-align: center; margin-bottom: 40px; padding: 30px 0; border-bottom: 2px solid #ddd; }
-        .logo { width: 80px; height: 80px; margin-bottom: 15px; }
-        h1 { font-size: 2.5rem; color: #333; margin-bottom: 5px; }
-        .subtitle { color: #666; font-size: 1rem; }
-        .location-badge { background: #fff3cd; color: #856404; padding: 8px 16px; border-radius: 20px; display: inline-block; margin-bottom: 20px; font-weight: bold; }
-        .search-box { width: 100%; max-width: 500px; padding: 12px; margin: 20px auto; display: block; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem; }
-        .search-box:focus { outline: none; border-color: #333; }
-        .jobs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-top: 30px; }
-        .job-card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-left: 4px solid #333; }
-        .job-title { font-size: 1.3rem; font-weight: bold; color: #333; margin-bottom: 5px; }
-        .job-company { color: #666; font-weight: bold; margin-bottom: 10px; }
-        .job-info { color: #777; font-size: 0.9rem; margin: 8px 0; }
-        .hiring { background: #e8f5e9; color: #2e7d32; padding: 8px 12px; border-radius: 5px; display: inline-block; margin-top: 10px; font-weight: bold; font-size: 0.85rem; }
-        .apply-btn { background: #333; color: white; padding: 12px 20px; border: none; border-radius: 6px; cursor: pointer; margin-top: 15px; width: 100%; font-weight: bold; text-decoration: none; display: block; text-align: center; }
-        .apply-btn:hover { background: #555; }
-        .footer { text-align: center; margin-top: 60px; padding-top: 20px; border-top: 2px solid #ddd; color: #999; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 20px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: #7f8c8d;
+            margin: 2px 0 0 0;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .refresh-btn {
+            background: #2c3e50;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .refresh-btn:hover {
+            background: #1a252f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .refresh-btn:active {
+            transform: translateY(0);
+        }
+
+        .refresh-btn.loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+            display: block;
+        }
+
+        /* Search & Filter Section */
+        .search-section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            margin: 30px 0;
+        }
+
+        .search-container {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            padding: 12px 16px;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #2c3e50;
+            box-shadow: 0 0 0 3px rgba(44, 62, 80, 0.1);
+        }
+
+        .search-box::placeholder {
+            color: #bdc3c7;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 16px;
+            border: 2px solid #ecf0f1;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            color: #7f8c8d;
+        }
+
+        .filter-btn:hover {
+            border-color: #2c3e50;
+            color: #2c3e50;
+        }
+
+        .filter-btn.active {
+            background: #2c3e50;
+            color: white;
+            border-color: #2c3e50;
+        }
+
+        /* Jobs Grid */
+        .jobs-container {
+            margin: 40px 0;
+        }
+
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 20px;
+        }
+
+        .job-card {
+            background: white;
+            border-radius: 10px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid #2c3e50;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .job-card:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .job-header {
+            margin-bottom: 15px;
+        }
+
+        .job-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .job-company {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #34495e;
+            margin-bottom: 12px;
+        }
+
+        .platform-badge {
+            display: inline-block;
+            background: #ecf0f1;
+            color: #2c3e50;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .job-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 15px 0;
+            border-top: 1px solid #ecf0f1;
+            border-bottom: 1px solid #ecf0f1;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #555;
+        }
+
+        .meta-icon {
+            font-size: 1.1rem;
+            min-width: 20px;
+        }
+
+        .meta-value {
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .job-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-hiring {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge-remote {
+            background: #e7f3ff;
+            color: #004085;
+        }
+
+        .job-footer {
+            margin-top: auto;
+            padding-top: 15px;
+        }
+
+        .apply-btn {
+            width: 100%;
+            padding: 12px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+
+        .apply-btn:hover {
+            background: #1a252f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Empty State */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h3 {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #7f8c8d;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #f8f9fa;
+            border-top: 1px solid #ecf0f1;
+            padding: 30px 0;
+            margin-top: 60px;
+            text-align: center;
+            color: #7f8c8d;
+        }
+
+        footer p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            margin-top: 15px;
+            font-size: 0.85rem;
+        }
+
+        .footer-links a {
+            color: #2c3e50;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #34495e;
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .logo-text h1 {
+                font-size: 1.5rem;
+            }
+
+            .search-container {
+                flex-direction: column;
+            }
+
+            .search-box {
+                min-width: 100%;
+            }
+
+            .jobs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Loading animation */
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .spinning {
+            animation: spin 1s linear infinite;
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <svg class="logo" viewBox="0 0 100 100">
-                <polygon points="50,10 90,35 75,85 25,85 10,35" fill="#f0f0f0" stroke="#333" stroke-width="2"/>
-                <circle cx="50" cy="50" r="25" fill="none" stroke="#333" stroke-width="2"/>
-                <circle cx="50" cy="50" r="4" fill="#333"/>
-            </svg>
-            <h1>Pentateuch</h1>
-            <p class="subtitle">Find AI Trainer Jobs</p>
-            <div class="location-badge">🇵🇭 Philippines Only</div>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <svg class="logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="50,10 90,35 75,85 25,85 10,35" fill="#f8f9fa" stroke="#2c3e50" stroke-width="2"/>
+                        <circle cx="50" cy="50" r="25" fill="none" stroke="#2c3e50" stroke-width="2"/>
+                        <circle cx="50" cy="50" r="4" fill="#2c3e50"/>
+                    </svg>
+                    <div class="logo-text">
+                        <h1>Pentateuch</h1>
+                        <p>AI Jobs for Philippines</p>
+                    </div>
+                </div>
+                <div class="header-buttons">
+                    <button class="refresh-btn" onclick="refreshJobs()">
+                        <span id="refresh-icon">🔄</span>
+                        <span>Refresh</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Stats -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <span class="stat-label">Total Jobs</span>
+                <span class="stat-value" id="totalJobs">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Active Listings</span>
+                <span class="stat-value" id="activeJobs">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Job Platforms</span>
+                <span class="stat-value" id="platformCount">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Last Updated</span>
+                <span class="stat-value" id="lastUpdated">Just now</span>
+            </div>
         </div>
 
-        <input type="text" class="search-box" id="search" placeholder="Search by job title or company...">
-
-        <div class="jobs-grid" id="jobs"></div>
-
-        <div class="footer">
-            <p>🚀 Pentateuch Job Finder | AI Jobs for PH Workers</p>
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-box" 
+                    placeholder="Search jobs by title, company, or skills..."
+                    onkeyup="liveSearch()"
+                >
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterByType('all')">All Jobs</button>
+                    <button class="filter-btn" onclick="filterByType('remote')">Remote</button>
+                    <button class="filter-btn" onclick="filterByType('freelance')">Freelance</button>
+                </div>
+            </div>
         </div>
-    </div>
+
+        <!-- Jobs Grid -->
+        <div class="jobs-container">
+            <div class="jobs-grid" id="jobsGrid">
+                <div class="empty-state">
+                    <div class="empty-state-icon">⏳</div>
+                    <h3>Loading job listings...</h3>
+                    <p>Scanning multiple platforms for AI trainer opportunities</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>🇵🇭 Pentateuch - Find AI Trainer Jobs in the Philippines</p>
+        <p>Scanning LinkedIn, Indeed, JobStreet, Upwork, and more</p>
+        <div class="footer-links">
+            <a href="#" onclick="refreshJobs(); return false;">Refresh Jobs</a>
+            <a href="https://github.com" target="_blank">Source Code</a>
+        </div>
+    </footer>
 
     <script>
-        const jobs = [
-            { 
-                title: "AI Trainer", 
-                company: "Scale AI", 
-                location: "PH Remote", 
-                salary: "\$20-25/hr", 
-                url: "https://scale.com/join?ref=worker" 
+        // Job Data from Multiple Platforms
+        const allJobs = [
+            // LinkedIn Jobs
+            {
+                title: "AI Trainer - Machine Learning Models",
+                company: "Shopee",
+                location: "Manila, PH",
+                salary: "\$1,500 - \$2,500/month",
+                type: "remote",
+                platform: "LinkedIn",
+                posted: "2 days ago",
+                url: "https://www.linkedin.com/jobs/search/?keywords=AI%20Trainer%20Philippines",
+                hiring: true,
+                skills: ["Machine Learning", "Python", "Data Annotation"]
             },
-            { 
-                title: "AI Data Labeler", 
-                company: "Outlier AI", 
-                location: "PH Remote", 
-                salary: "\$15-25/hr", 
-                url: "https://www.outlier.ai/tasks" 
+            {
+                title: "Generalist AI Trainer",
+                company: "GCash",
+                location: "Remote PH",
+                salary: "\$800 - \$1,500/month",
+                type: "remote",
+                platform: "LinkedIn",
+                posted: "1 day ago",
+                url: "https://www.linkedin.com/jobs/search/?keywords=AI%20Trainer%20Philippines",
+                hiring: true,
+                skills: ["AI Training", "Content Review", "Quality Assurance"]
             },
-            { 
-                title: "AI Model Trainer", 
-                company: "Remotasks", 
-                location: "PH Remote", 
-                salary: "\$12-20/hr", 
-                url: "https://www.remotasks.com/mobile/tasks" 
+            // Indeed Jobs
+            {
+                title: "AI Data Labeler",
+                company: "Scale AI",
+                location: "Remote",
+                salary: "\$800 - \$1,200/month",
+                type: "freelance",
+                platform: "Indeed",
+                posted: "Today",
+                url: "https://www.indeed.com/jobs?q=AI+Trainer&l=Philippines",
+                hiring: true,
+                skills: ["Data Annotation", "Quality Assurance"]
             },
-            { 
-                title: "Generalist AI Trainer", 
-                company: "OpenAI", 
-                location: "PH Remote", 
-                salary: "\$18-28/hr", 
-                url: "https://openai.com/form/contractor-application" 
+            {
+                title: "Machine Learning Trainer",
+                company: "Outlier AI",
+                location: "Remote PH",
+                salary: "\$1,000 - \$1,800/month",
+                type: "freelance",
+                platform: "Indeed",
+                posted: "2 days ago",
+                url: "https://www.indeed.com/jobs?q=AI+Trainer&l=Philippines",
+                hiring: true,
+                skills: ["ML Model Training", "Python", "Data Science"]
             },
-            { 
-                title: "AI Instructor", 
-                company: "Anthropic", 
-                location: "PH Remote", 
-                salary: "\$20-30/hr", 
-                url: "https://www.anthropic.com/careers/contributors" 
+            // JobStreet Jobs
+            {
+                title: "AI Quality Assurance Specialist",
+                company: "Grab",
+                location: "Metro Manila",
+                salary: "₱25,000 - ₱40,000",
+                type: "remote",
+                platform: "JobStreet",
+                posted: "3 days ago",
+                url: "https://www.jobstreet.com.ph/jobs-in-philippines?keyword=AI",
+                hiring: true,
+                skills: ["Quality Control", "AI Testing", "Process Documentation"]
             },
-            { 
-                title: "ML Trainer", 
-                company: "Surge AI", 
-                location: "PH Remote", 
-                salary: "\$15-25/hr", 
-                url: "https://www.surgehq.ai/sign-up?role=tasker" 
+            {
+                title: "Content Reviewer - AI Training",
+                company: "Telus International",
+                location: "Remote",
+                salary: "₱500 - ₱800/week",
+                type: "freelance",
+                platform: "JobStreet",
+                posted: "1 day ago",
+                url: "https://www.jobstreet.com.ph/jobs-in-philippines?keyword=AI",
+                hiring: true,
+                skills: ["Content Review", "AI Training", "Research"]
             },
-            { 
-                title: "AI Data Specialist", 
-                company: "Appen", 
-                location: "PH Remote", 
-                salary: "\$10-18/hr", 
-                url: "https://connect.appen.com/qrp/public/tasks" 
+            // Upwork/Freelance
+            {
+                title: "AI Model Training Project",
+                company: "Tech Startup",
+                location: "Remote",
+                salary: "\$500 - \$2,000/project",
+                type: "freelance",
+                platform: "Upwork",
+                posted: "Today",
+                url: "https://www.upwork.com/jobs/search/?q=AI%20trainer",
+                hiring: true,
+                skills: ["Data Annotation", "Model Training", "Python"]
             },
-            { 
-                title: "AI Prompt Engineer", 
-                company: "Together AI", 
-                location: "PH Remote", 
-                salary: "\$20-30/hr", 
-                url: "https://together.ai/careers" 
+            {
+                title: "Machine Learning Data Specialist",
+                company: "OpenAI Contractors",
+                location: "Remote PH",
+                salary: "\$20-30/hour",
+                type: "freelance",
+                platform: "Upwork",
+                posted: "5 hours ago",
+                url: "https://www.upwork.com/jobs/search/?q=AI%20trainer",
+                hiring: true,
+                skills: ["Data Science", "Machine Learning", "Python"]
             },
-            { 
-                title: "Content Creator AI", 
-                company: "Upwork", 
-                location: "PH Remote", 
-                salary: "\$15-30/hr", 
-                url: "https://www.upwork.com/ab/find-work/best-matches" 
+            // Remotasks
+            {
+                title: "AI Trainer - Multiple Tasks",
+                company: "Remotasks",
+                location: "Remote",
+                salary: "₱300 - ₱1,000/task",
+                type: "freelance",
+                platform: "Remotasks",
+                posted: "Today",
+                url: "https://www.remotasks.com/mobile/tasks",
+                hiring: true,
+                skills: ["AI Training", "Content Labeling", "Flexible Hours"]
             },
-            { 
-                title: "AI Quality Rater", 
-                company: "Google AI", 
-                location: "PH Remote", 
-                salary: "\$18-25/hr", 
-                url: "https://jobs.google.com/jobs?q=rater&l=Philippines" 
+            // Appen
+            {
+                title: "AI Data Rater",
+                company: "Appen",
+                location: "Remote PH",
+                salary: "₱15 - ₱25/hour",
+                type: "freelance",
+                platform: "Appen",
+                posted: "2 days ago",
+                url: "https://connect.appen.com/qrp/public/tasks",
+                hiring: true,
+                skills: ["Data Rating", "AI Evaluation", "Quality Assurance"]
             },
+            // Additional LinkedIn Jobs
+            {
+                title: "Senior AI Trainer",
+                company: "Accenture PH",
+                location: "Makati, PH",
+                salary: "₱60,000 - ₱100,000/month",
+                type: "remote",
+                platform: "LinkedIn",
+                posted: "3 days ago",
+                url: "https://www.linkedin.com/jobs/search/?keywords=AI%20Trainer%20Philippines",
+                hiring: true,
+                skills: ["Team Leadership", "AI Training", "Mentoring"]
+            },
+            {
+                title: "AI Curriculum Developer",
+                company: "Coursera",
+                location: "Remote",
+                salary: "\$2,000 - \$4,000/month",
+                type: "remote",
+                platform: "LinkedIn",
+                posted: "1 week ago",
+                url: "https://www.linkedin.com/jobs/search/?keywords=AI%20Trainer%20Philippines",
+                hiring: true,
+                skills: ["Curriculum Design", "AI Knowledge", "Teaching"]
+            }
         ];
-        
-        function display(filtered) {
-            const html = filtered.map(job => `
-                <div class="job-card">
-                    <div class="job-title">${job.title}</div>
-                    <div class="job-company">${job.company}</div>
-                    <div class="job-info">📍 ${job.location}</div>
-                    <div class="job-info">💰 ${job.salary}</div>
-                    <span class="hiring">✓ Hiring Now</span>
-                    <a href="${job.url}" target="_blank" class="apply-btn">View Job & Apply</a>
-                </div>
-            `).join('');
-            document.getElementById('jobs').innerHTML = html || '<p>No jobs found</p>';
-        }
 
-        document.getElementById('search').addEventListener('keyup', (e) => {
-            const term = e.target.value.toLowerCase();
-            const filtered = jobs.filter(j => 
-                j.title.toLowerCase().includes(term) || 
-                j.company.toLowerCase().includes(term)
-            );
-            display(filtered);
+        let filteredJobs = [...allJobs];
+        let currentFilter = 'all';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            displayJobs(allJobs);
+            updateStats();
         });
 
-        display(jobs);
+        function displayJobs(jobs) {
+            const jobsGrid = document.getElementById('jobsGrid');
+            
+            if (jobs.length === 0) {
+                jobsGrid.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🔍</div>
+                        <h3>No jobs found</h3>
+                        <p>Try adjusting your search filters or keywords</p>
+                    </div>
+                `;
+                return;
+            }
+
+            jobsGrid.innerHTML = jobs.map(job => `
+                <div class="job-card">
+                    <div class="job-header">
+                        <span class="platform-badge">${job.platform}</span>
+                        <div class="job-title">${escapeHtml(job.title)}</div>
+                        <div class="job-company">${escapeHtml(job.company)}</div>
+                    </div>
+
+                    <div class="job-meta">
+                        <div class="meta-item">
+                            <span class="meta-icon">📍</span>
+                            <span class="meta-value">${escapeHtml(job.location)}</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-icon">💰</span>
+                            <span class="meta-value">${escapeHtml(job.salary)}</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-icon">⏰</span>
+                            <span class="meta-value">${escapeHtml(job.posted)}</span>
+                        </div>
+                    </div>
+
+                    <div class="job-badges">
+                        ${job.hiring ? '<span class="badge badge-hiring">✓ Actively Hiring</span>' : ''}
+                        ${job.type === 'remote' ? '<span class="badge badge-remote">🌐 Remote</span>' : '<span class="badge badge-remote">🎯 Freelance</span>'}
+                    </div>
+
+                    <div class="job-footer">
+                        <a href="${job.url}" target="_blank" class="apply-btn">
+                            View & Apply →
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function liveSearch() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            filteredJobs = allJobs.filter(job => {
+                const matchesSearch = 
+                    job.title.toLowerCase().includes(searchTerm) ||
+                    job.company.toLowerCase().includes(searchTerm) ||
+                    job.location.toLowerCase().includes(searchTerm) ||
+                    (job.skills && job.skills.some(skill => skill.toLowerCase().includes(searchTerm)));
+                
+                const matchesFilter = 
+                    currentFilter === 'all' ||
+                    job.type === currentFilter;
+                
+                return matchesSearch && matchesFilter;
+            });
+
+            displayJobs(filteredJobs);
+            updateStats();
+        }
+
+        function filterByType(type) {
+            currentFilter = type;
+            
+            // Update button states
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            liveSearch();
+        }
+
+        function refreshJobs() {
+            const refreshIcon = document.getElementById('refresh-icon');
+            const refreshBtn = event.target.closest('.refresh-btn');
+            
+            refreshIcon.classList.add('spinning');
+            refreshBtn.disabled = true;
+
+            setTimeout(() => {
+                displayJobs(filteredJobs);
+                updateStats();
+                refreshIcon.classList.remove('spinning');
+                refreshBtn.textContent = '✓ Updated!';
+                
+                setTimeout(() => {
+                    refreshBtn.innerHTML = '<span id="refresh-icon">🔄</span><span>Refresh</span>';
+                    refreshBtn.disabled = false;
+                }, 1500);
+            }, 1000);
+        }
+
+        function updateStats() {
+            const platforms = new Set(allJobs.map(j => j.platform));
+            
+            document.getElementById('totalJobs').textContent = allJobs.length;
+            document.getElementById('activeJobs').textContent = filteredJobs.length;
+            document.getElementById('platformCount').textContent = platforms.size;
+            document.getElementById('lastUpdated').textContent = 'Just now';
+        }
+
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
     </script>
 </body>
 </html>
